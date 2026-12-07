@@ -1,0 +1,1021 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Sanvi ka 3rd Birthday — Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<!-- Song page load hote hi background me preload — cover tap par bina buffering baje -->
+<link rel="preload" href="assets/song.mp3" as="audio" type="audio/mpeg">
+<style>
+  :root{
+    --bg:#FFF7E8;
+    --bg2:#FDEFD2;
+    --card:#FFFFFF;
+    --ink:#2B2118;
+    --muted:#6B5D4F;
+    --forest:#2F6B3C;
+    --forest-dark:#1E4A29;
+    --forest-light:#E6F2E3;
+    --pink:#E75480;
+    --pink-dark:#C73A63;
+    --pink-soft:#FDE8EF;
+    --brown:#8A5A2B;
+    --gold:#E9A426;
+    --line:#F0DFC2;
+    --shadow:0 10px 30px rgba(90,55,10,.13);
+    --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#132018;
+      --bg2:#0E1811;
+      --card:#1E2E22;
+      --ink:#FFF6E6;
+      --muted:#C9BBA6;
+      --forest:#7BC98A;
+      --forest-dark:#A8DFB2;
+      --forest-light:#243A28;
+      --pink:#FF8FB1;
+      --pink-dark:#FFB3C8;
+      --pink-soft:#3A2430;
+      --brown:#E2B07A;
+      --gold:#F2BE4A;
+      --line:#33473A;
+      --shadow:0 10px 30px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Nunito",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    background:
+      radial-gradient(700px 400px at 15% -5%, rgba(231,84,128,.14), transparent 60%),
+      radial-gradient(700px 500px at 90% 0%, rgba(47,107,60,.16), transparent 60%),
+      linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);
+    color:var(--ink);
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  button,[role="button"]{min-height:48px}
+  a{min-height:44px}
+
+  /* ---------- COVER ---------- */
+  .cover{
+    position:fixed; inset:0; z-index:50; overflow-y:auto; cursor:pointer;
+    display:flex; flex-direction:column; align-items:center;
+    background:linear-gradient(180deg,#22402A 0%, #14261A 100%);
+    transition:transform .9s cubic-bezier(.7,0,.2,1), opacity .9s ease;
+  }
+  .cover.opened{transform:translateY(-100%); opacity:.98; pointer-events:none}
+  .cover-img{
+    width:100%; max-width:760px; height:auto; display:block; flex:0 0 auto;
+    border-bottom:4px solid rgba(255,233,168,.35);
+  }
+  .cover-shade{display:none}
+  .cover-content{
+    position:relative; z-index:2; text-align:center; padding:22px 22px 38px; max-width:520px; width:100%;
+    margin:auto 0;
+  }
+  .cover-kicker{
+    display:inline-block; background:rgba(255,255,255,.16); backdrop-filter:blur(6px);
+    border:1.5px solid rgba(255,255,255,.35); color:#FFE9A8;
+    font-family:"Baloo 2",cursive; font-weight:700; letter-spacing:.06em; font-size:13px;
+    padding:7px 16px; border-radius:999px; text-transform:uppercase;
+  }
+  .cover h1{
+    font-family:"Baloo 2",cursive; font-weight:800; color:#fff;
+    font-size:clamp(38px,10vw,58px); line-height:1.02; margin:14px 0 6px;
+    text-shadow:0 4px 24px rgba(0,0,0,.45);
+  }
+  .cover h1 .pink{color:#FFB3C8}
+  .cover p{color:#F3EAD3; font-size:16.5px; line-height:1.55; margin:0 auto 22px; max-width:400px; font-weight:600}
+  .open-btn{
+    appearance:none; border:0; cursor:pointer; width:100%; max-width:340px;
+    background:linear-gradient(135deg,#F0568A,#D63A68);
+    color:#fff; font-family:"Baloo 2",cursive; font-weight:800; font-size:20px;
+    padding:16px 22px; border-radius:999px;
+    box-shadow:0 12px 28px rgba(214,58,104,.5), inset 0 2px 0 rgba(255,255,255,.35);
+    display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  }
+  .open-btn:active{transform:scale(.98)}
+  .cover-hint{margin-top:14px; color:rgba(255,255,255,.75); font-size:13.5px; font-weight:700}
+  .bounce{display:inline-block; animation:bounce 1.6s ease-in-out infinite}
+  @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+  /* ---------- MAIN ---------- */
+  .wrap{max-width:640px; margin:0 auto; padding:0 16px 48px; position:relative}
+  /* bunting */
+  .bunting{display:flex; justify-content:center; gap:0; padding-top:14px; overflow:hidden}
+  .bunting svg{width:100%; max-width:640px; height:44px; display:block}
+
+  .hero-card{
+    margin-top:6px; background:var(--card); border:1px solid var(--line); border-radius:26px;
+    overflow:hidden; box-shadow:var(--shadow);
+  }
+  .hero-card img{width:100%; height:auto; display:block}
+  .hero-text{padding:22px 22px 26px; text-align:center}
+  .age-badge{
+    display:inline-flex; align-items:center; gap:8px;
+    background:var(--pink-soft); color:var(--pink-dark);
+    border:1.5px dashed var(--pink); border-radius:999px;
+    font-family:"Baloo 2",cursive; font-weight:800; font-size:14.5px; padding:8px 18px;
+  }
+  .hero-text h2{
+    font-family:"Baloo 2",cursive; font-weight:800;
+    font-size:clamp(34px,9vw,48px); line-height:1.05; margin:14px 0 4px; color:var(--ink);
+  }
+  .hero-text h2 .name{color:var(--pink)}
+  .turning{font-family:"Baloo 2",cursive; font-weight:700; font-size:clamp(19px,5.4vw,24px); color:var(--forest); margin:0}
+  .hero-text .invite-line{color:var(--muted); font-size:16.5px; line-height:1.65; margin:14px auto 0; max-width:440px; font-weight:600}
+
+  .section{margin-top:22px}
+  .section-title{
+    font-family:"Baloo 2",cursive; font-weight:800; font-size:22px; margin:0 0 12px;
+    display:flex; align-items:center; gap:10px; color:var(--ink);
+  }
+  .section-title .dot{width:38px; height:38px; flex:0 0 38px; border-radius:12px; display:grid; place-items:center; font-size:19px; background:var(--forest-light)}
+
+  /* countdown */
+  .countdown{display:grid; grid-template-columns:repeat(4,1fr); gap:10px}
+  .cd-box{
+    background:var(--card); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow);
+    padding:14px 4px 11px; text-align:center;
+  }
+  .cd-num{font-family:"Baloo 2",cursive; font-weight:800; font-size:clamp(26px,7.5vw,34px); line-height:1; color:var(--forest-dark); font-variant-numeric:tabular-nums}
+  .cd-lab{font-size:12px; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-top:5px}
+  .cd-done{
+    grid-column:1/-1; text-align:center; background:var(--pink-soft); border:1.5px dashed var(--pink);
+    color:var(--pink-dark); border-radius:16px; padding:16px; font-family:"Baloo 2",cursive; font-weight:800; font-size:19px;
+  }
+
+  /* details */
+  .details{display:grid; gap:10px}
+  @media(min-width:520px){ .details{grid-template-columns:1fr 1fr 1fr} }
+  .detail{
+    background:var(--card); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow);
+    padding:18px 16px; text-align:center;
+  }
+  .detail .ic{font-size:30px; line-height:1}
+  .detail .lab{font-size:12px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; color:var(--muted); margin-top:9px}
+  .detail .val{font-family:"Baloo 2",cursive; font-weight:800; font-size:19px; margin-top:3px; line-height:1.25}
+  .detail .sub{font-size:13.5px; color:var(--muted); font-weight:700; margin-top:2px}
+
+  /* fun list */
+  .fun-card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:20px}
+  .fun-list{list-style:none; margin:0; padding:0; display:grid; gap:14px}
+  .fun-list li{display:flex; gap:13px; align-items:flex-start}
+  .fun-list .fi{width:42px; height:42px; flex:0 0 42px; border-radius:13px; display:grid; place-items:center; font-size:20px}
+  .fi.p{background:var(--pink-soft)} .fi.g{background:var(--forest-light)} .fi.y{background:#FDF0D3}
+  @media (prefers-color-scheme: dark){ .fi.y{background:#3D3220} }
+  .fun-list b{font-family:"Baloo 2",cursive; font-size:16.5px; display:block}
+  .fun-list span{color:var(--muted); font-size:14.5px; line-height:1.5; font-weight:600}
+
+  /* gallery */
+  .gallery-card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:14px}
+  .gal-viewport{position:relative}
+  .gal-track{display:flex; overflow-x:auto; scroll-snap-type:x mandatory; border-radius:14px; scrollbar-width:none; -webkit-overflow-scrolling:touch}
+  .gal-track::-webkit-scrollbar{display:none}
+  .gal-slide{flex:0 0 100%; scroll-snap-align:center; display:flex; align-items:center; justify-content:center; background:var(--pink-soft); border-radius:14px; height:min(68vh,560px); overflow:hidden}
+  .gal-slide img{max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; display:block}
+  .gal-arrow{
+    position:absolute; top:50%; transform:translateY(-50%); z-index:2;
+    width:48px; height:48px; min-height:48px; border-radius:50%; border:0; cursor:pointer;
+    background:rgba(255,255,255,.94); color:var(--pink-dark);
+    font-size:28px; font-weight:800; line-height:1; display:grid; place-items:center;
+    box-shadow:0 4px 14px rgba(0,0,0,.28);
+  }
+  .gal-arrow.prev{left:8px}
+  .gal-arrow.next{right:8px}
+  .gal-arrow:active{transform:translateY(-50%) scale(.94)}
+  .gal-meta{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:12px; flex-wrap:wrap}
+  .gal-counter{
+    font-family:"Baloo 2",cursive; font-weight:800; font-size:15px;
+    background:var(--forest-light); color:var(--forest-dark);
+    padding:6px 15px; border-radius:999px; font-variant-numeric:tabular-nums;
+  }
+  .gal-hint{font-size:13.5px; color:var(--muted); font-weight:700}
+
+  /* actions */
+  .actions{display:grid; gap:11px; margin-top:22px}
+  .btn{
+    display:flex; align-items:center; justify-content:center; gap:10px; text-decoration:none; cursor:pointer;
+    border-radius:999px; padding:15px 20px; font-family:"Baloo 2",cursive; font-weight:800; font-size:17.5px; border:0; width:100%;
+  }
+  .btn-pink{background:linear-gradient(135deg,#F0568A,#D63A68); color:#fff; box-shadow:0 10px 24px rgba(214,58,104,.35)}
+  .btn-green{background:#25D366; color:#08351A; box-shadow:0 10px 24px rgba(37,211,102,.3)}
+  .btn:active{transform:scale(.985)}
+  .btn-note{text-align:center; font-size:13px; color:var(--muted); font-weight:700; margin-top:-3px}
+
+  .footer{
+    text-align:center; margin-top:30px; padding:24px 18px; border-radius:var(--radius);
+    background:var(--forest-light); border:1px solid var(--line);
+  }
+  .footer .big{font-family:"Baloo 2",cursive; font-weight:800; font-size:20px; color:var(--forest-dark)}
+  .footer p{color:var(--muted); font-weight:600; font-size:15px; line-height:1.6; margin:8px 0 0}
+  .footer .sign{margin-top:12px; font-family:"Baloo 2",cursive; font-weight:700; font-size:16px; color:var(--ink)}
+
+  /* floating balloons */
+  .balloon{position:fixed; bottom:-90px; z-index:1; pointer-events:none; opacity:.85; animation:rise linear infinite}
+  @keyframes rise{to{transform:translateY(-115vh) rotate(6deg)}}
+
+  /* music toggle */
+  .music-btn{
+    position:fixed; right:14px; bottom:calc(14px + env(safe-area-inset-bottom)); z-index:70;
+    width:56px; height:56px; min-height:56px; border-radius:50%; border:2px solid rgba(255,255,255,.85);
+    background:linear-gradient(135deg,#F0568A,#D63A68); color:#fff; cursor:pointer;
+    font-size:24px; line-height:1; display:grid; place-items:center;
+    box-shadow:0 8px 22px rgba(214,58,104,.45);
+  }
+  .music-btn:active{transform:scale(.94)}
+  /* Music button sirf toggle hai — cover khulne se pehle chhupa rehta hai, song cover tap se hi shuru hota hai */
+  .music-btn.is-hidden{display:none}
+  .music-btn .note{display:inline-block}
+  .music-btn.playing .note{animation:notePulse 1.1s ease-in-out infinite}
+  @keyframes notePulse{0%,100%{transform:scale(1) rotate(-4deg)}50%{transform:scale(1.18) rotate(5deg)}}
+
+  /* ---------- CAKE CANDLE GAME ---------- */
+  .cake-card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:20px 16px 22px; text-align:center; overflow:hidden}
+  .cake-hint{color:var(--muted); font-weight:700; font-size:15px; line-height:1.55; margin:0 auto 6px; max-width:420px}
+  .cake-stage{display:flex; flex-direction:column; align-items:center; margin-top:2px}
+  .candles{display:flex; justify-content:center; gap:30px; z-index:2}
+  .candle{
+    appearance:none; background:none; border:0; cursor:pointer; padding:8px 10px 0;
+    display:flex; flex-direction:column; align-items:center; position:relative; min-width:52px;
+  }
+  .candle .flame{
+    width:19px; height:19px; margin-bottom:1px; position:relative; z-index:1;
+    background:radial-gradient(circle at 35% 70%, #FFF7CC 0 18%, #FFD23C 42%, #FF8A2A 75%, #F96D00 100%);
+    border-radius:4px 50% 50% 50%; transform:rotate(-45deg); transform-origin:50% 62%;
+    filter:drop-shadow(0 0 9px rgba(255,166,40,.9));
+    animation:flick 1.15s ease-in-out infinite;
+  }
+  .candle:nth-child(2) .flame{animation-duration:.95s; animation-delay:.18s}
+  .candle:nth-child(3) .flame{animation-duration:1.3s; animation-delay:.35s}
+  @keyframes flick{
+    0%,100%{transform:rotate(-45deg) scale(1,1)}
+    22%{transform:rotate(-41deg) scale(1.07,1.14)}
+    48%{transform:rotate(-49deg) scale(.93,1.05)}
+    74%{transform:rotate(-43deg) scale(1.04,.96)}
+  }
+  .candle .smoke{
+    position:absolute; top:-4px; left:50%; width:11px; height:11px; margin-left:-5px;
+    border-radius:50%; background:rgba(150,150,150,.55); filter:blur(3px); opacity:0; pointer-events:none;
+  }
+  .candle.out .flame{display:none}
+  .candle.out .smoke{animation:smokeUp 1.1s ease-out forwards}
+  @keyframes smokeUp{0%{opacity:.75; transform:translateY(6px) scale(.7)}100%{opacity:0; transform:translateY(-24px) scale(1.7)}}
+  .candle .wick{width:3px; height:7px; background:#5B4326; border-radius:2px}
+  .candle .stick{width:14px; height:46px; border-radius:5px; box-shadow:inset 0 -3px 5px rgba(0,0,0,.15)}
+  .candle .stick.s1{background:repeating-linear-gradient(45deg,#F0568A 0 7px,#FFF 7px 14px)}
+  .candle .stick.s2{background:repeating-linear-gradient(45deg,#5B8DEF 0 7px,#FFF 7px 14px)}
+  .candle .stick.s3{background:repeating-linear-gradient(45deg,#4E9A5F 0 7px,#FFF 7px 14px)}
+  .candle.out .stick{opacity:.75}
+  .cake-top{width:158px; height:42px; margin-top:-2px; background:linear-gradient(180deg,#FFE3EE,#FFB3C8); border-radius:14px 14px 8px 8px; border-top:9px solid #FFF7FA; box-shadow:inset 0 -6px 10px rgba(199,58,99,.18)}
+  .cake-mid{width:208px; height:50px; background:
+      radial-gradient(circle 3px at 22px 14px,#E75480 98%,transparent),radial-gradient(circle 3px at 70px 30px,#5B8DEF 98%,transparent),radial-gradient(circle 3px at 120px 12px,#E9A426 98%,transparent),radial-gradient(circle 3px at 168px 32px,#4E9A5F 98%,transparent),radial-gradient(circle 3px at 190px 14px,#E75480 98%,transparent),
+      linear-gradient(180deg,#FFF3D6,#FBD9A0); border-radius:10px 10px 8px 8px; box-shadow:inset 0 -7px 12px rgba(160,100,10,.18)}
+  .cake-base{width:258px; max-width:86vw; height:54px; background:
+      radial-gradient(circle 3px at 30px 18px,#FFF 98%,transparent),radial-gradient(circle 3px at 90px 36px,#FFE9A8 98%,transparent),radial-gradient(circle 3px at 150px 16px,#FFF 98%,transparent),radial-gradient(circle 3px at 210px 34px,#FFE9A8 98%,transparent),
+      linear-gradient(180deg,#F0568A,#D63A68); border-radius:10px 10px 12px 12px; box-shadow:inset 0 -8px 14px rgba(90,10,40,.25)}
+  .cake-plate{width:292px; max-width:92vw; height:13px; margin-top:5px; background:linear-gradient(180deg,#F3E7CE,#DECFA9); border-radius:50%}
+  .cake-msg{
+    font-family:"Baloo 2",cursive; font-weight:800; font-size:clamp(23px,6.4vw,29px);
+    color:var(--pink-dark); margin-top:16px; animation:cakeGlow 1.2s ease-in-out infinite;
+  }
+  @keyframes cakeGlow{0%,100%{transform:scale(1); text-shadow:0 0 0 rgba(231,84,128,0)}50%{transform:scale(1.045); text-shadow:0 4px 22px rgba(231,84,128,.55)}}
+  .relight-btn{
+    margin-top:14px; appearance:none; cursor:pointer; border:1.5px solid var(--forest);
+    background:var(--forest-light); color:var(--forest-dark);
+    font-family:"Baloo 2",cursive; font-weight:800; font-size:15px;
+    padding:10px 20px; border-radius:999px; min-height:48px;
+  }
+  .relight-btn:active{transform:scale(.97)}
+
+  /* ---------- SCRATCH SURPRISE ---------- */
+  .scratch-card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:14px}
+  .scratch-box{position:relative; border-radius:14px; overflow:hidden; background:var(--pink-soft)}
+  .scratch-box img{width:100%; height:360px; object-fit:cover; object-position:center 22%; display:block}
+  .scratch-msg{
+    padding:15px 16px 17px; text-align:center;
+    font-family:"Baloo 2",cursive; font-weight:800; font-size:18.5px; line-height:1.4; color:var(--pink-dark);
+  }
+  #scratchCanvas{
+    position:absolute; inset:0; width:100%; height:100%; display:block;
+    touch-action:none; cursor:grab; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;
+    transition:opacity .6s ease;
+  }
+  .scratch-hint{text-align:center; font-size:13.5px; color:var(--muted); font-weight:700; margin:11px 4px 2px}
+
+  /* ---------- FLOATING FX (pop balloons + petals) ---------- */
+  .fx-layer{position:fixed; inset:0; z-index:40; pointer-events:none; overflow:hidden}
+  .pop-balloon{
+    position:absolute; bottom:-130px; width:66px; height:104px; padding:0;
+    appearance:none; background:none; border:0; cursor:pointer; pointer-events:auto;
+    animation-name:balloonRise; animation-timing-function:linear; animation-fill-mode:forwards;
+  }
+  @keyframes balloonRise{from{transform:translateY(0)}to{transform:translateY(-118vh)}}
+  .pop-balloon .b-body{
+    display:block; width:56px; height:66px; margin:0 auto; position:relative;
+    border-radius:50% 50% 50% 50% / 55% 55% 45% 45%;
+    box-shadow:inset -8px -10px 16px rgba(0,0,0,.16), inset 7px 9px 14px rgba(255,255,255,.4);
+    animation:balloonSway 2.7s ease-in-out infinite alternate;
+  }
+  .pop-balloon .b-body::before{content:""; position:absolute; left:11px; top:10px; width:13px; height:20px; border-radius:50%; background:rgba(255,255,255,.55); transform:rotate(-18deg)}
+  .pop-balloon .b-body::after{content:""; position:absolute; left:50%; bottom:-7px; width:12px; height:9px; transform:translateX(-50%); background:inherit; clip-path:polygon(50% 100%, 0 0, 100% 0)}
+  .pop-balloon .b-string{display:block; width:2px; height:30px; margin:5px auto 0; background:repeating-linear-gradient(180deg,rgba(90,70,50,.65) 0 4px,transparent 4px 7px); border-radius:2px; animation:balloonSway 2.7s ease-in-out infinite alternate}
+  @keyframes balloonSway{from{transform:translateX(-4px) rotate(-3deg)}to{transform:translateX(4px) rotate(3deg)}}
+  .pop-bit{position:fixed; z-index:65; width:9px; height:9px; pointer-events:none; border-radius:2px; animation:popFly .65s ease-out forwards}
+  @keyframes popFly{from{transform:translate(0,0) rotate(0); opacity:1}to{transform:translate(var(--dx),var(--dy)) rotate(200deg); opacity:0}}
+  .petal{
+    position:absolute; top:-30px; pointer-events:none; opacity:.5;
+    background:linear-gradient(135deg,#FFC2D4,#F78FB0);
+    border-radius:90% 4px 90% 4px;
+    animation-name:petalFall; animation-timing-function:linear; animation-iteration-count:infinite;
+  }
+  @keyframes petalFall{
+    0%{transform:translate3d(0,-4vh,0) rotate(0deg)}
+    50%{transform:translate3d(-4vw,52vh,0) rotate(170deg)}
+    100%{transform:translate3d(3vw,108vh,0) rotate(330deg)}
+  }
+
+  /* ---------- LIGHTBOX ---------- */
+  .lightbox{
+    position:fixed; inset:0; z-index:90; background:rgba(12,8,6,.94);
+    display:flex; align-items:center; justify-content:center; flex-direction:column;
+  }
+  .lightbox[hidden]{display:none}
+  .lightbox img{max-width:96vw; max-height:82vh; object-fit:contain; border-radius:10px; box-shadow:0 18px 50px rgba(0,0,0,.5)}
+  .lb-close{
+    position:absolute; top:calc(12px + env(safe-area-inset-top)); right:12px;
+    width:52px; height:52px; min-height:52px; border-radius:50%; border:0; cursor:pointer;
+    background:rgba(255,255,255,.95); color:#C73A63; font-size:24px; font-weight:800; line-height:1;
+    display:grid; place-items:center; box-shadow:0 6px 18px rgba(0,0,0,.4);
+  }
+  .lb-nav{
+    position:absolute; top:50%; transform:translateY(-50%);
+    width:50px; height:50px; min-height:50px; border-radius:50%; border:0; cursor:pointer;
+    background:rgba(255,255,255,.92); color:#C73A63; font-size:27px; font-weight:800; line-height:1;
+    display:grid; place-items:center; box-shadow:0 6px 18px rgba(0,0,0,.4);
+  }
+  .lb-nav.prev{left:10px} .lb-nav.next{right:10px}
+  .lb-count{margin-top:14px; color:#FFE9A8; font-family:"Baloo 2",cursive; font-weight:800; font-size:16px; font-variant-numeric:tabular-nums}
+  .gal-slide img{cursor:zoom-in}
+
+  /* confetti canvas */
+  #confetti{position:fixed; inset:0; z-index:60; pointer-events:none}
+
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease}
+  .reveal.in{opacity:1; transform:none}
+  @media (prefers-reduced-motion: reduce){
+    .bounce,.balloon,.music-btn .note,.candle .flame,.cake-msg,.pop-balloon,.pop-balloon .b-body,.pop-balloon .b-string,.petal{animation:none}
+    .reveal{transition:none; opacity:1; transform:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<div class="cover" id="cover" role="dialog" tabindex="0" aria-label="Birthday invitation cover — kholne ke liye cover par kahin bhi tap karo">
+  <img class="cover-img" src="assets/asset-01.jpg" alt="Sanvi apni laal chamakdar dress me Masha aur Bear ke saath — 3rd birthday invitation cover photo" />
+  <div class="cover-shade"></div>
+  <div class="cover-content">
+    <span class="cover-kicker">🌲 Aapko Invitation Aaya Hai 🐻</span>
+    <h1>Sanvi ka<br><span class="pink">Birthday Hai!</span></h1>
+    <p>Jangal me cake kata jayega, gubbare udenge aur Bear dost ke saath hogi khoob saari masti. Aap bhi aa jao!</p>
+    <button class="open-btn" id="openBtn" type="button">🎉 Invitation Kholo</button>
+    <div class="cover-hint"><span class="bounce">👆</span> Cover par kahin bhi ek baar tap karo — card khulega aur song bajega 🎵</div>
+  </div>
+</div>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<!-- Floating effects layer: phodne wale gubbare + girti pankhudiyan (cover khulne ke baad) -->
+<div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
+
+<!-- ============ LIGHTBOX ============ -->
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-label="Badi photo — band karne ke liye bahar tap karo ya X dabao">
+  <img id="lbImg" alt="" />
+  <button class="lb-close" id="lbClose" type="button" aria-label="Photo band karo">✕</button>
+  <button class="lb-nav prev" id="lbPrev" type="button" aria-label="Pichhli photo">‹</button>
+  <button class="lb-nav next" id="lbNext" type="button" aria-label="Agli photo">›</button>
+  <div class="lb-count" id="lbCount"></div>
+</div>
+
+<!-- Birthday song — cover khulte hi bajna shuru hota hai, loop me -->
+<audio id="bgSong" src="assets/song.mp3" loop preload="auto"></audio>
+<button class="music-btn is-hidden" id="musicBtn" type="button" aria-label="Music chalu karo" aria-pressed="false" title="Music on/off"><span class="note" id="musicIcon">🔇</span></button>
+
+<!-- ============ MAIN INVITE ============ -->
+<main class="wrap" id="main" aria-hidden="true">
+
+  <div class="bunting" aria-hidden="true">
+    <svg viewBox="0 0 640 44" preserveAspectRatio="none">
+      <path d="M0,4 Q320,36 640,4" stroke="#8A5A2B" stroke-width="2.5" fill="none" opacity=".55"/>
+      <g>
+        <path d="M28,8 L58,11 L44,38 Z" fill="#E75480"/>
+        <path d="M86,12 L116,15 L102,42 Z" fill="#E9A426"/>
+        <path d="M144,15 L174,17 L160,43 Z" fill="#4E9A5F"/>
+        <path d="M202,17 L232,18 L218,44 Z" fill="#5B8DEF"/>
+        <path d="M260,18 L290,19 L276,44 Z" fill="#E75480"/>
+        <path d="M318,19 L348,19 L334,44 Z" fill="#E9A426"/>
+        <path d="M376,19 L406,18 L392,44 Z" fill="#4E9A5F"/>
+        <path d="M434,18 L464,16 L450,43 Z" fill="#5B8DEF"/>
+        <path d="M492,15 L522,13 L508,41 Z" fill="#E75480"/>
+        <path d="M550,12 L580,9 L566,37 Z" fill="#E9A426"/>
+      </g>
+    </svg>
+  </div>
+
+  <section class="hero-card reveal">
+    <img src="assets/asset-02.jpg" alt="Sanvi Masha aur Bear ke beech leti hui — Happy 3rd Birthday, Little Princess wali theme photo, gubbare aur phoolon ke saath" />
+    <div class="hero-text">
+      <span class="age-badge">🎂 3rd Birthday Party 🎂</span>
+      <h2>Hamari Pyaari <span class="name">Sanvi</span></h2>
+      <p class="turning">3 Saal ki ho rahi hai! 🐻🌸</p>
+      <p class="invite-line">Masha aur uske Bear dost ke saath jangal wali masti ke liye aap sab ko pyaar bhara bulawa hai. Cake, gubbare, khel-kood aur dhamaal — bas aapki kami hai!</p>
+    </div>
+  </section>
+
+  <section class="section reveal" aria-label="Countdown">
+    <h3 class="section-title"><span class="dot">⏳</span> Party me kitna time bacha?</h3>
+    <div class="countdown" id="countdown">
+      <div class="cd-box"><div class="cd-num" id="cd-d">--</div><div class="cd-lab">Din</div></div>
+      <div class="cd-box"><div class="cd-num" id="cd-h">--</div><div class="cd-lab">Ghante</div></div>
+      <div class="cd-box"><div class="cd-num" id="cd-m">--</div><div class="cd-lab">Minute</div></div>
+      <div class="cd-box"><div class="cd-num" id="cd-s">--</div><div class="cd-lab">Second</div></div>
+    </div>
+  </section>
+
+  <section class="section reveal" aria-label="Kab aur kahan">
+    <h3 class="section-title"><span class="dot">📍</span> Kab aur Kahan?</h3>
+    <div class="details">
+      <div class="detail">
+        <div class="ic">📅</div>
+        <div class="lab">Tareekh</div>
+        <div class="val">19 December</div>
+        <div class="sub">Saturday (Shanivaar)</div>
+      </div>
+      <div class="detail">
+        <div class="ic">🕔</div>
+        <div class="lab">Time</div>
+        <div class="val">Shaam 5 Baje</div>
+        <div class="sub">5:00 PM se</div>
+      </div>
+      <div class="detail">
+        <div class="ic">🏠</div>
+        <div class="lab">Jagah</div>
+        <div class="val">Ghar Par</div>
+        <div class="sub">Apne hi ghar, parivaar ke saath</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reveal" aria-label="Party me kya hoga">
+    <h3 class="section-title"><span class="dot">🎈</span> Party me kya-kya hoga?</h3>
+    <div class="fun-card">
+      <ul class="fun-list">
+        <li>
+          <span class="fi p">🎂</span>
+          <div><b>3 Candles wala Cake</b><span>Sanvi apne Bear dost ke saath cake kaategi — sab milkar Happy Birthday gaayenge!</span></div>
+        </li>
+        <li>
+          <span class="fi g">🌲</span>
+          <div><b>Jangal Wali Masti</b><span>Masha and the Bear theme — gubbare, sajawat aur bachon ke liye khoob saare khel.</span></div>
+        </li>
+        <li>
+          <span class="fi y">🍓</span>
+          <div><b>Khaana-Peena</b><span>Cake ke saath tasty khaana aur mithaas bhari shaam, poore parivaar ke saath.</span></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section reveal" aria-label="Candle bujhao khel">
+    <h3 class="section-title"><span class="dot">🕯️</span> Cake ki Candles Bujhao!</h3>
+    <div class="cake-card">
+      <p class="cake-hint">Dekho, teeno candles kaise jal-bujh rahi hain! Har candle par ek-ek karke <b>tap karo aur use bujha do</b> — teeno bujh gayi to ek kamaal hoga! 🎂</p>
+      <div class="cake-stage">
+        <div class="candles">
+          <button class="candle" type="button" aria-label="Pehli candle — bujhane ke liye tap karo">
+            <span class="smoke"></span><span class="flame"></span><span class="wick"></span><span class="stick s1"></span>
+          </button>
+          <button class="candle" type="button" aria-label="Doosri candle — bujhane ke liye tap karo">
+            <span class="smoke"></span><span class="flame"></span><span class="wick"></span><span class="stick s2"></span>
+          </button>
+          <button class="candle" type="button" aria-label="Teesri candle — bujhane ke liye tap karo">
+            <span class="smoke"></span><span class="flame"></span><span class="wick"></span><span class="stick s3"></span>
+          </button>
+        </div>
+        <div class="cake-top"></div>
+        <div class="cake-mid"></div>
+        <div class="cake-base"></div>
+        <div class="cake-plate"></div>
+      </div>
+      <div class="cake-msg" id="cakeMsg" hidden>🎉 Happy Birthday Sanvi! 🎉</div>
+      <button class="relight-btn" id="relightBtn" type="button">🕯️ Candles phir se jalao</button>
+    </div>
+  </section>
+
+  <section class="section reveal" aria-label="Scratch karke surprise kholo">
+    <h3 class="section-title"><span class="dot">✨</span> Scratch Karke Surprise Kholo!</h3>
+    <div class="scratch-card">
+      <div class="scratch-box" id="scratchBox">
+        <img src="assets/asset-03.jpg" alt="Sanvi laal chamakdar dress me muskura kar haath hilati hui — scratch ke neeche chhupi khaas photo" loading="lazy" />
+        <div class="scratch-msg">💝 Aapka aana hi Sanvi ke liye sabse bada tohfa hai! 💝</div>
+        <canvas id="scratchCanvas" aria-label="Sunehri scratch parat — ungli ghis karke surprise kholo"></canvas>
+      </div>
+      <p class="scratch-hint" id="scratchHint">👆 Sunehri parat par ungli ghiso — neeche Sanvi ka ek khaas surprise chhupa hai!</p>
+    </div>
+  </section>
+
+  <section class="section reveal" aria-label="Sanvi ki photo gallery">
+    <h3 class="section-title"><span class="dot">📸</span> Sanvi ki Photo Gallery</h3>
+    <div class="gallery-card">
+      <div class="gal-viewport">
+        <div class="gal-track" id="galTrack">
+          <div class="gal-slide"><img src="assets/asset-04.jpg" alt="Sanvi ki photo — gallery photo 1 of 11" /></div>
+          <div class="gal-slide"><img src="assets/asset-05.jpg" alt="Sanvi ki photo — gallery photo 2 of 11" loading="lazy" /></div>
+          <div class="gal-slide"><img src="assets/asset-06.jpg" alt="Sanvi ki photo — gallery photo 3 of 11" loading="lazy" /></div>
+          <div class="gal-slide"><img src="assets/asset-07.jpg" alt="Sanvi ki photo — gallery photo 4 of 11" loading="lazy" /></div>
+          <div class="gal-slide"><img src="assets/asset-08.jpg" alt="Sanvi ki photo — gallery photo 5 of 11" loading="lazy" /></div>
+          <div class="gal-slide"><img src="assets/asset-09.jpg" alt="Sanvi ki photo — gallery photo 6 of 11" loading="lazy" /></div>
+          <div class="gal-slide"><img src="assets/asset-10.jpg" alt="Sanvi ki photo — gallery photo 7 of 11" loading="lazy" /></div>
+          <div class="gal-slide"><img src="assets/asset-11.jpg" alt="Sanvi ki photo — gallery photo 8 of 11" loading="lazy" /></div>
+          <div class="gal-slide"><img src="assets/asset-12.jpg" alt="Sanvi ki photo — gallery photo 9 of 11" loading="lazy" /></div>
+          <div class="gal-slide"><img src="assets/asset-13.jpg" alt="Sanvi ki photo — gallery photo 10 of 11" loading="lazy" /></div>
+          <div class="gal-slide"><img src="assets/asset-14.jpg" alt="Sanvi ki photo — gallery photo 11 of 11" loading="lazy" /></div>
+        </div>
+        <button class="gal-arrow prev" id="galPrev" type="button" aria-label="Pichhli photo">‹</button>
+        <button class="gal-arrow next" id="galNext" type="button" aria-label="Agli photo">›</button>
+      </div>
+      <div class="gal-meta">
+        <span class="gal-counter" id="galCount">1 / 11</span>
+        <span class="gal-hint">👉 Swipe karo • Photo tap karo, badi khulegi 🔍</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="actions reveal">
+    <button class="btn btn-pink" id="saveDateBtn" type="button">📅 Save the Date — Calendar me Add Karo</button>
+    <div class="btn-note">Click karte hi reminder file download hogi — phone ke calendar me add ho jayega</div>
+    <a class="btn btn-green" href="https://wa.me/919592717735?text=Namaste!%20Hum%20Sanvi%20ke%203rd%20birthday%20party%20me%20zarur%20aayenge%20%E2%80%94%2019%20December%2C%20shaam%205%20baje.%20%F0%9F%8E%82" target="_blank" rel="noopener">💬 WhatsApp par batao — Hum Aa Rahe Hain!</a>
+  </div>
+
+  <footer class="footer reveal">
+    <div class="big">Aapka intezaar rahega! 🐻💗</div>
+    <p>Sanvi ki khushi aapke bina adhoori hai. Time par aa jana — cake sabse pehle aapko hi milega!</p>
+    <div class="sign">— Pyaar ke saath, Saini Parivaar</div>
+  </footer>
+
+</main>
+
+<script>
+(function(){
+  var cover = document.getElementById('cover');
+  var main = document.getElementById('main');
+  var openBtn = document.getElementById('openBtn');
+  var opened = false;
+
+  /* ---------- Confetti (hand-rolled, no library) ---------- */
+  var canvas = document.getElementById('confetti');
+  var ctx = canvas.getContext('2d');
+  var pieces = [], raf = null;
+  function sizeCanvas(){ canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+  window.addEventListener('resize', sizeCanvas); sizeCanvas();
+  var COLORS = ['#E75480','#E9A426','#4E9A5F','#5B8DEF','#FF8FB1','#7BC98A'];
+  function burst(n){
+    for(var i=0;i<n;i++){
+      pieces.push({
+        x: Math.random()*canvas.width,
+        y: -20 - Math.random()*canvas.height*0.35,
+        w: 6 + Math.random()*7, h: 8 + Math.random()*9,
+        vy: 2 + Math.random()*3.2, vx: -1.4 + Math.random()*2.8,
+        rot: Math.random()*Math.PI, vr: -0.12 + Math.random()*0.24,
+        color: COLORS[Math.floor(Math.random()*COLORS.length)],
+        circle: Math.random() > 0.6
+      });
+    }
+    if(!raf) tick();
+  }
+  function tick(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    pieces = pieces.filter(function(p){ return p.y < canvas.height + 30; });
+    pieces.forEach(function(p){
+      p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot); ctx.fillStyle = p.color;
+      if(p.circle){ ctx.beginPath(); ctx.arc(0,0,p.w/2,0,Math.PI*2); ctx.fill(); }
+      else { ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h); }
+      ctx.restore();
+    });
+    if(pieces.length){ raf = requestAnimationFrame(tick); }
+    else { raf = null; ctx.clearRect(0,0,canvas.width,canvas.height); }
+  }
+
+  /* ---------- Reveal on scroll ---------- */
+  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold: 0.12}) : null;
+  document.querySelectorAll('.reveal').forEach(function(el){
+    if(io) io.observe(el); else el.classList.add('in');
+  });
+
+  /* ---------- Floating FX: phodne wale gubbare + girti pankhudiyan ---------- */
+  var fxLayer = document.getElementById('fxLayer');
+  var fxOn = false;
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var BALLOON_COLORS = [
+    'radial-gradient(circle at 32% 28%, #FFD3E2, #F0568A 62%, #D63A68)',
+    'radial-gradient(circle at 32% 28%, #CFE2FF, #5B8DEF 62%, #3A6BD6)',
+    'radial-gradient(circle at 32% 28%, #FFEDBE, #FFC93C 62%, #E99A12)',
+    'radial-gradient(circle at 32% 28%, #D6F2DC, #4E9A5F 62%, #2F6B3C)',
+    'radial-gradient(circle at 32% 28%, #EBD9FF, #B678E8 62%, #8E44C9)'
+  ];
+  var POP_COLORS = ['#E75480','#E9A426','#4E9A5F','#5B8DEF','#FF8FB1'];
+  function popBits(x, y){
+    for(var i=0;i<9;i++){
+      var bit = document.createElement('span');
+      bit.className = 'pop-bit';
+      var ang = (Math.PI*2*i)/9 + Math.random()*0.5;
+      var dist = 42 + Math.random()*46;
+      bit.style.left = x + 'px'; bit.style.top = y + 'px';
+      bit.style.background = POP_COLORS[i % POP_COLORS.length];
+      if(i % 3 === 0) bit.style.borderRadius = '50%';
+      bit.style.setProperty('--dx', Math.cos(ang)*dist + 'px');
+      bit.style.setProperty('--dy', Math.sin(ang)*dist + 14 + 'px');
+      document.body.appendChild(bit);
+      (function(el){ setTimeout(function(){ el.remove(); }, 700); })(bit);
+    }
+  }
+  function spawnBalloon(){
+    if(!fxOn) return;
+    if(fxLayer.querySelectorAll('.pop-balloon').length >= 4) return;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'pop-balloon';
+    b.setAttribute('aria-label', 'Gubbara — phodne ke liye tap karo');
+    b.style.left = (3 + Math.random()*84) + 'vw';
+    b.style.animationDuration = (13 + Math.random()*6) + 's';
+    var body = document.createElement('span');
+    body.className = 'b-body';
+    body.style.background = BALLOON_COLORS[Math.floor(Math.random()*BALLOON_COLORS.length)];
+    var str = document.createElement('span');
+    str.className = 'b-string';
+    b.appendChild(body); b.appendChild(str);
+    b.addEventListener('animationend', function(){ b.remove(); });
+    b.addEventListener('pointerdown', function(e){
+      e.preventDefault();
+      var r = b.getBoundingClientRect();
+      popBits(r.left + r.width/2, r.top + 34);
+      b.remove();
+      setTimeout(spawnBalloon, 350);
+    });
+    fxLayer.appendChild(b);
+  }
+  function spawnPetals(){
+    for(var i=0;i<9;i++){
+      var p = document.createElement('span');
+      p.className = 'petal';
+      var size = 9 + Math.random()*8;
+      p.style.width = size + 'px'; p.style.height = size + 'px';
+      p.style.left = (Math.random()*96) + 'vw';
+      p.style.animationDuration = (10 + Math.random()*7) + 's';
+      p.style.animationDelay = (-Math.random()*14) + 's';
+      fxLayer.appendChild(p);
+    }
+  }
+  function startFx(){
+    if(fxOn || reducedMotion) return;
+    fxOn = true;
+    spawnPetals();
+    spawnBalloon();
+    setTimeout(spawnBalloon, 1400);
+    setTimeout(spawnBalloon, 3200);
+    setInterval(function(){ if(!document.hidden) spawnBalloon(); }, 3400);
+  }
+
+  /* ---------- Birthday song ---------- */
+  var song = document.getElementById('bgSong');
+  var musicBtn = document.getElementById('musicBtn');
+  var musicIcon = document.getElementById('musicIcon');
+  var wantMusic = false; /* cover khulte hi true — song apne aap chalna chahiye */
+  /* Page load hote hi song background me preload ho jaye, taaki tap par bina deri baje */
+  song.preload = 'auto';
+  try { song.load(); } catch(e){}
+  function setMusicUI(playing){
+    musicIcon.textContent = playing ? '🎵' : '🔇';
+    musicBtn.classList.toggle('playing', playing);
+    musicBtn.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    musicBtn.setAttribute('aria-label', playing ? 'Music band karo' : 'Music chalu karo');
+  }
+  function tryPlay(){
+    var p = song.play();
+    if(p && p.catch) p.catch(function(){ /* browser ne roka to agle tap par phir koshish hogi */ });
+  }
+  function startSong(){
+    wantMusic = true;
+    try { song.currentTime = 0; } catch(e){}
+    tryPlay();
+    setMusicUI(true);
+  }
+  /* Safety net: agar kisi browser ne cover-tap wali pehli koshish rok di ho,
+     to mehmaan ke agle kisi bhi tap par song apne aap chalu ho jayega —
+     music button dabane ki zaroorat kabhi nahi padegi */
+  document.addEventListener('pointerdown', function(){
+    if(wantMusic && song.paused) tryPlay();
+  });
+  /* Gol music button sirf band/chalu (toggle) ke liye hai */
+  musicBtn.addEventListener('click', function(){
+    if(song.paused){
+      wantMusic = true;
+      tryPlay();
+      setMusicUI(true);
+    } else {
+      wantMusic = false;
+      song.pause();
+      setMusicUI(false);
+    }
+  });
+
+  /* ---------- Open cover — poora cover hi ek bada button hai ---------- */
+  function openInvite(){
+    if(opened) return; opened = true;
+    startSong();
+    musicBtn.classList.remove('is-hidden');
+    cover.classList.add('opened');
+    main.setAttribute('aria-hidden','false');
+    burst(140);
+    startFx();
+    initScratch();
+    updateCountdown();
+    setTimeout(function(){ burst(70); }, 650);
+    setTimeout(function(){ cover.style.display = 'none'; }, 1000);
+    window.scrollTo(0,0);
+  }
+  /* Cover par KAHIN BHI ek tap — photo, text ya button — card khulega aur song bajega */
+  cover.addEventListener('click', openInvite);
+  cover.addEventListener('keydown', function(e){
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openInvite(); }
+  });
+
+  /* ---------- Photo gallery ---------- */
+  var galTrack = document.getElementById('galTrack');
+  var galCount = document.getElementById('galCount');
+  var GAL_TOTAL = 11;
+  function galIndex(){
+    var w = galTrack.clientWidth;
+    if(!w) return 0;
+    var i = Math.round(galTrack.scrollLeft / w);
+    return Math.max(0, Math.min(GAL_TOTAL - 1, i));
+  }
+  function galUpdate(){ galCount.textContent = (galIndex() + 1) + ' / ' + GAL_TOTAL; }
+  var galRaf = null;
+  galTrack.addEventListener('scroll', function(){
+    if(galRaf) return;
+    galRaf = requestAnimationFrame(function(){ galRaf = null; galUpdate(); });
+  }, {passive: true});
+  function galGo(dir){
+    var i = galIndex() + dir;
+    if(i < 0) i = 0;
+    if(i > GAL_TOTAL - 1) i = GAL_TOTAL - 1;
+    galTrack.scrollTo({left: i * galTrack.clientWidth, behavior: 'smooth'});
+  }
+  document.getElementById('galPrev').addEventListener('click', function(){ galGo(-1); });
+  document.getElementById('galNext').addEventListener('click', function(){ galGo(1); });
+  galUpdate();
+
+  /* ---------- Countdown to 19 Dec 2026, 5:00 PM IST ---------- */
+  var target = new Date('2026-12-19T17:00:00+05:30').getTime();
+  var dEl = document.getElementById('cd-d'), hEl = document.getElementById('cd-h'),
+      mEl = document.getElementById('cd-m'), sEl = document.getElementById('cd-s'),
+      cdWrap = document.getElementById('countdown');
+  function pad(n){ return (n<10?'0':'')+n; }
+  var partyShown = false, partyBursted = false;
+  function updateCountdown(){
+    var diff = target - Date.now();
+    if(diff <= 0){
+      /* Party ka time ho gaya — countdown ki jagah party message + confetti */
+      if(!partyShown){
+        partyShown = true;
+        cdWrap.innerHTML = '<div class="cd-done">🎉 Party Shuru Ho Gayi Hai! 🎂<div style="font-size:15px; margin-top:5px; font-family:Nunito,sans-serif; font-weight:700">Jaldi aao — cake katne wala hai!</div></div>';
+      }
+      if(opened && !partyBursted){
+        partyBursted = true;
+        burst(160);
+        setTimeout(function(){ burst(110); }, 700);
+        setTimeout(function(){ burst(70); }, 1500);
+      }
+      return;
+    }
+    var d = Math.floor(diff/86400000);
+    var h = Math.floor(diff%86400000/3600000);
+    var m = Math.floor(diff%3600000/60000);
+    var s = Math.floor(diff%60000/1000);
+    dEl.textContent = d; hEl.textContent = pad(h); mEl.textContent = pad(m); sEl.textContent = pad(s);
+  }
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  /* ---------- Cake candle game ---------- */
+  var candleBtns = document.querySelectorAll('.candle');
+  var cakeMsg = document.getElementById('cakeMsg');
+  var candlesOut = 0, cakeCelebrated = false;
+  candleBtns.forEach(function(c){
+    c.addEventListener('click', function(){
+      if(c.classList.contains('out')) return;
+      c.classList.add('out');
+      c.setAttribute('aria-label', 'Ye candle bujh gayi');
+      candlesOut++;
+      if(candlesOut === candleBtns.length && !cakeCelebrated){
+        cakeCelebrated = true;
+        cakeMsg.hidden = false;
+        burst(140);
+        setTimeout(function(){ burst(80); }, 650);
+      }
+    });
+  });
+  document.getElementById('relightBtn').addEventListener('click', function(){
+    candleBtns.forEach(function(c, i){
+      c.classList.remove('out');
+      c.setAttribute('aria-label', (i===0?'Pehli':i===1?'Doosri':'Teesri') + ' candle — bujhane ke liye tap karo');
+    });
+    candlesOut = 0; cakeCelebrated = false;
+    cakeMsg.hidden = true;
+  });
+
+  /* ---------- Scratch surprise ---------- */
+  var scratchBox = document.getElementById('scratchBox');
+  var scratchCanvas = document.getElementById('scratchCanvas');
+  var scratchHint = document.getElementById('scratchHint');
+  var sctx = scratchCanvas.getContext('2d');
+  var scratchReady = false, scratchDone = false, scratching = false;
+  var lastPt = null, moveCount = 0, scratchW = 0;
+  function initScratch(){
+    if(scratchReady || scratchDone) return;
+    var w = scratchBox.clientWidth, h = scratchBox.clientHeight;
+    if(!w || !h) return;
+    scratchW = w;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    scratchCanvas.width = Math.round(w * dpr);
+    scratchCanvas.height = Math.round(h * dpr);
+    sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var g = sctx.createLinearGradient(0, 0, w, h);
+    g.addColorStop(0, '#F7D774'); g.addColorStop(0.28, '#E9A426');
+    g.addColorStop(0.52, '#F9E08A'); g.addColorStop(0.76, '#D98E12');
+    g.addColorStop(1, '#F3C94F');
+    sctx.fillStyle = g;
+    sctx.fillRect(0, 0, w, h);
+    /* chamak wale sitare/dots */
+    sctx.fillStyle = 'rgba(255,255,255,.5)';
+    for(var i=0;i<46;i++){
+      sctx.beginPath();
+      sctx.arc(Math.random()*w, Math.random()*h, 1 + Math.random()*2.2, 0, Math.PI*2);
+      sctx.fill();
+    }
+    sctx.strokeStyle = 'rgba(122,77,0,.55)';
+    sctx.lineWidth = 3;
+    sctx.strokeRect(7, 7, w - 14, h - 14);
+    sctx.fillStyle = '#7A4D00';
+    sctx.textAlign = 'center'; sctx.textBaseline = 'middle';
+    sctx.font = '800 27px "Baloo 2", sans-serif';
+    sctx.fillText('✨ SCRATCH KARO ✨', w/2, h/2 - 20);
+    sctx.font = '700 16px "Nunito", sans-serif';
+    sctx.fillText('Ungli ghiso — neeche surprise hai!', w/2, h/2 + 18);
+    sctx.globalCompositeOperation = 'destination-out';
+    scratchReady = true;
+  }
+  function scratchPoint(e){
+    var r = scratchCanvas.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  }
+  function scratchStroke(pt){
+    sctx.lineCap = 'round'; sctx.lineJoin = 'round'; sctx.lineWidth = 54;
+    sctx.beginPath();
+    if(lastPt){ sctx.moveTo(lastPt.x, lastPt.y); } else { sctx.moveTo(pt.x, pt.y); }
+    sctx.lineTo(pt.x, pt.y);
+    sctx.stroke();
+    lastPt = pt;
+  }
+  function scratchPercent(){
+    var w = scratchCanvas.width, h = scratchCanvas.height;
+    if(!w || !h) return 0;
+    var data;
+    try { data = sctx.getImageData(0, 0, w, h).data; } catch(e){ return 0; }
+    var step = 48, clear = 0, total = 0;
+    for(var y = 0; y < h; y += step){
+      for(var x = 0; x < w; x += step){
+        total++;
+        if(data[(y * w + x) * 4 + 3] < 128) clear++;
+      }
+    }
+    return total ? clear / total : 0;
+  }
+  function revealScratch(){
+    if(scratchDone) return;
+    scratchDone = true;
+    scratchCanvas.style.opacity = '0';
+    setTimeout(function(){ scratchCanvas.style.display = 'none'; }, 650);
+    scratchHint.textContent = '🎉 Surprise khul gaya! Sanvi ki khaas photo aur uska pyaar bhara sandesh 👇';
+    burst(90);
+  }
+  scratchCanvas.addEventListener('pointerdown', function(e){
+    if(scratchDone || !scratchReady) return;
+    e.preventDefault();
+    scratching = true; lastPt = null;
+    try { scratchCanvas.setPointerCapture(e.pointerId); } catch(err){}
+    scratchStroke(scratchPoint(e));
+  });
+  scratchCanvas.addEventListener('pointermove', function(e){
+    if(!scratching || scratchDone) return;
+    e.preventDefault();
+    scratchStroke(scratchPoint(e));
+    moveCount++;
+    if(moveCount % 14 === 0 && scratchPercent() >= 0.45) revealScratch();
+  });
+  function scratchEnd(){
+    if(scratching && !scratchDone && scratchPercent() >= 0.45) revealScratch();
+    scratching = false; lastPt = null;
+  }
+  scratchCanvas.addEventListener('pointerup', scratchEnd);
+  scratchCanvas.addEventListener('pointercancel', scratchEnd);
+  /* Sirf width badle tab hi layer dobara bane — scroll par hone wale chhote resize se scratch reset nahi hoga */
+  window.addEventListener('resize', function(){
+    if(!scratchDone && scratchBox.clientWidth !== scratchW){ scratchReady = false; initScratch(); }
+  });
+
+  /* ---------- Gallery lightbox ---------- */
+  var lightbox = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lbImg');
+  var lbCount = document.getElementById('lbCount');
+  var galImgs = document.querySelectorAll('#galTrack .gal-slide img');
+  var lbIndex = 0;
+  function lbShow(i){
+    lbIndex = Math.max(0, Math.min(galImgs.length - 1, i));
+    lbImg.src = galImgs[lbIndex].src;
+    lbImg.alt = galImgs[lbIndex].alt;
+    lbCount.textContent = (lbIndex + 1) + ' / ' + galImgs.length;
+  }
+  function lbOpen(i){
+    lbShow(i);
+    lightbox.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+  function lbCloseFn(){
+    lightbox.hidden = true;
+    document.body.style.overflow = '';
+  }
+  galImgs.forEach(function(img, i){
+    img.addEventListener('click', function(){ lbOpen(i); });
+  });
+  document.getElementById('lbClose').addEventListener('click', lbCloseFn);
+  document.getElementById('lbPrev').addEventListener('click', function(e){ e.stopPropagation(); lbShow(lbIndex - 1); });
+  document.getElementById('lbNext').addEventListener('click', function(e){ e.stopPropagation(); lbShow(lbIndex + 1); });
+  lightbox.addEventListener('click', function(e){ if(e.target !== lbImg) lbCloseFn(); });
+  document.addEventListener('keydown', function(e){
+    if(lightbox.hidden) return;
+    if(e.key === 'Escape') lbCloseFn();
+    if(e.key === 'ArrowLeft') lbShow(lbIndex - 1);
+    if(e.key === 'ArrowRight') lbShow(lbIndex + 1);
+  });
+
+  /* ---------- Save the Date (.ics download) ---------- */
+  document.getElementById('saveDateBtn').addEventListener('click', function(){
+    var ics = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Sanvi Birthday//Invite//EN',
+      'BEGIN:VEVENT',
+      'UID:sanvi-birthday-2026@invite',
+      'DTSTAMP:20261207T000000Z',
+      'DTSTART:20261219T113000Z',
+      'DTEND:20261219T143000Z',
+      'SUMMARY:Sanvi ka 3rd Birthday Party 🎂',
+      'DESCRIPTION:Masha and the Bear theme birthday party. Venue: Ghar par. Shaam 5 baje se.',
+      'LOCATION:Ghar',
+      'BEGIN:VALARM',
+      'TRIGGER:-PT2H',
+      'ACTION:DISPLAY',
+      'DESCRIPTION:Sanvi ki birthday party aaj shaam 5 baje hai!',
+      'END:VALARM',
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ].join('\r\n');
+    var blob = new Blob([ics], {type:'text/calendar'});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = 'Sanvi-Birthday-19-Dec.ics';
+    document.body.appendChild(a); a.click();
+    document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+    burst(60);
+  });
+})();
+</script>
+</body>
+</html>
