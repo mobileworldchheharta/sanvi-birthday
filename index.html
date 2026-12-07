@@ -179,10 +179,14 @@
   /* gallery */
   .gallery-card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:14px}
   .gal-viewport{position:relative}
-  .gal-track{display:flex; overflow-x:auto; scroll-snap-type:x mandatory; border-radius:14px; scrollbar-width:none; -webkit-overflow-scrolling:touch}
-  .gal-track::-webkit-scrollbar{display:none}
-  .gal-slide{flex:0 0 100%; scroll-snap-align:center; display:flex; align-items:center; justify-content:center; background:var(--pink-soft); border-radius:14px; height:min(68vh,560px); overflow:hidden}
+  .gal-stage{position:relative; height:min(68vh,560px); border-radius:14px; overflow:hidden; background:var(--pink-soft)}
+  .gal-slide{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; opacity:0; transition:opacity .7s ease; pointer-events:none}
+  .gal-slide.active{opacity:1; pointer-events:auto}
   .gal-slide img{max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain; display:block}
+  .gal-dots{display:flex; gap:7px; align-items:center; justify-content:center; flex:1; flex-wrap:wrap}
+  .gal-dot{width:10px; height:10px; min-height:10px; padding:0; border:0; border-radius:999px; background:var(--line); cursor:pointer; transition:width .3s ease, background .3s ease}
+  .gal-dot.active{background:var(--pink); width:24px}
+  .gal-hint-line{text-align:center; font-size:13.5px; color:var(--muted); font-weight:700; margin:9px 4px 0}
   .gal-arrow{
     position:absolute; top:50%; transform:translateY(-50%); z-index:2;
     width:48px; height:48px; min-height:48px; border-radius:50%; border:0; cursor:pointer;
@@ -375,6 +379,7 @@
   @media (prefers-reduced-motion: reduce){
     .bounce,.balloon,.music-btn .note,.candle .flame,.cake-msg,.pop-balloon,.pop-balloon .b-body,.pop-balloon .b-string,.petal{animation:none}
     .reveal{transition:none; opacity:1; transform:none}
+    .gal-slide{transition:none}
     html{scroll-behavior:auto}
   }
 </style>
@@ -539,8 +544,8 @@
     <h3 class="section-title"><span class="dot">📸</span> Sanvi ki Photo Gallery</h3>
     <div class="gallery-card">
       <div class="gal-viewport">
-        <div class="gal-track" id="galTrack">
-          <div class="gal-slide"><img src="assets/asset-04.jpg" alt="Sanvi ki photo — gallery photo 1 of 11" /></div>
+        <div class="gal-stage" id="galStage">
+          <div class="gal-slide active"><img src="assets/asset-04.jpg" alt="Sanvi ki photo — gallery photo 1 of 11" /></div>
           <div class="gal-slide"><img src="assets/asset-05.jpg" alt="Sanvi ki photo — gallery photo 2 of 11" loading="lazy" /></div>
           <div class="gal-slide"><img src="assets/asset-06.jpg" alt="Sanvi ki photo — gallery photo 3 of 11" loading="lazy" /></div>
           <div class="gal-slide"><img src="assets/asset-07.jpg" alt="Sanvi ki photo — gallery photo 4 of 11" loading="lazy" /></div>
@@ -557,8 +562,9 @@
       </div>
       <div class="gal-meta">
         <span class="gal-counter" id="galCount">1 / 11</span>
-        <span class="gal-hint">👉 Swipe karo • Photo tap karo, badi khulegi 🔍</span>
+        <div class="gal-dots" id="galDots" aria-label="Photo chuno"></div>
       </div>
+      <p class="gal-hint-line">▶️ Photos apne aap badalti hain • 👉 Swipe ya teer se badlo • Photo tap karo, badi khulegi 🔍</p>
     </div>
   </section>
 
@@ -764,31 +770,84 @@
     if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openInvite(); }
   });
 
-  /* ---------- Photo gallery ---------- */
-  var galTrack = document.getElementById('galTrack');
+  /* ---------- Photo gallery — AUTO SLIDESHOW ---------- */
+  var galStage = document.getElementById('galStage');
+  var galSlides = galStage.querySelectorAll('.gal-slide');
   var galCount = document.getElementById('galCount');
-  var GAL_TOTAL = 11;
-  function galIndex(){
-    var w = galTrack.clientWidth;
-    if(!w) return 0;
-    var i = Math.round(galTrack.scrollLeft / w);
-    return Math.max(0, Math.min(GAL_TOTAL - 1, i));
+  var galDotsWrap = document.getElementById('galDots');
+  var GAL_TOTAL = galSlides.length;
+  var SLIDE_MS = 2800; /* har photo ~2.8 second dikhegi, phir halke fade se agli */
+  var galCur = 0;
+  var galTimer = null;
+  var galInView = false;
+
+  /* Neeche ke dots — ek dot = ek photo, tap karne par wahi photo khulegi */
+  var galDots = [];
+  for(var di = 0; di < GAL_TOTAL; di++){
+    (function(idx){
+      var d = document.createElement('button');
+      d.type = 'button';
+      d.className = 'gal-dot' + (idx === 0 ? ' active' : '');
+      d.setAttribute('aria-label', 'Photo ' + (idx + 1) + ' dikhao');
+      d.addEventListener('click', function(){ galShow(idx); resetAuto(); });
+      galDotsWrap.appendChild(d);
+      galDots.push(d);
+    })(di);
   }
-  function galUpdate(){ galCount.textContent = (galIndex() + 1) + ' / ' + GAL_TOTAL; }
-  var galRaf = null;
-  galTrack.addEventListener('scroll', function(){
-    if(galRaf) return;
-    galRaf = requestAnimationFrame(function(){ galRaf = null; galUpdate(); });
-  }, {passive: true});
-  function galGo(dir){
-    var i = galIndex() + dir;
-    if(i < 0) i = 0;
-    if(i > GAL_TOTAL - 1) i = GAL_TOTAL - 1;
-    galTrack.scrollTo({left: i * galTrack.clientWidth, behavior: 'smooth'});
+
+  function galShow(i){
+    galCur = ((i % GAL_TOTAL) + GAL_TOTAL) % GAL_TOTAL;
+    for(var k = 0; k < GAL_TOTAL; k++){
+      galSlides[k].classList.toggle('active', k === galCur);
+    }
+    galDots.forEach(function(d, k){ d.classList.toggle('active', k === galCur); });
+    galCount.textContent = (galCur + 1) + ' / ' + GAL_TOTAL;
   }
-  document.getElementById('galPrev').addEventListener('click', function(){ galGo(-1); });
-  document.getElementById('galNext').addEventListener('click', function(){ galGo(1); });
-  galUpdate();
+
+  /* Slideshow bekaar nahi ghumega — tabhi chalega jab card khula ho, page
+     screen par dikh raha ho, gallery nazar aa rahi ho aur lightbox band ho */
+  function autoWanted(){
+    return opened && !document.hidden && galInView && lightbox.hidden && !reducedMotion;
+  }
+  function syncAuto(){
+    if(autoWanted()){
+      if(!galTimer) galTimer = setInterval(function(){ galShow(galCur + 1); }, SLIDE_MS);
+    } else if(galTimer){
+      clearInterval(galTimer); galTimer = null;
+    }
+  }
+  /* Haath se photo badalne ke baad timer wahin se fresh shuru — slideshow aage chalta rahega */
+  function resetAuto(){
+    if(galTimer){ clearInterval(galTimer); galTimer = null; }
+    syncAuto();
+  }
+  document.getElementById('galPrev').addEventListener('click', function(){ galShow(galCur - 1); resetAuto(); });
+  document.getElementById('galNext').addEventListener('click', function(){ galShow(galCur + 1); resetAuto(); });
+  document.addEventListener('visibilitychange', syncAuto);
+  if('IntersectionObserver' in window){
+    var galIO = new IntersectionObserver(function(entries){
+      galInView = entries[0].isIntersecting;
+      syncAuto();
+    }, {threshold: 0.25});
+    galIO.observe(document.querySelector('.gallery-card'));
+  } else { galInView = true; }
+
+  /* Swipe — ungli ghaseet kar photo badlo; sirf halka tap photo ko bada (lightbox) kholega */
+  var swipeX = null, suppressTap = false;
+  galStage.addEventListener('pointerdown', function(e){ swipeX = e.clientX; });
+  galStage.addEventListener('pointerup', function(e){
+    if(swipeX === null) return;
+    var dx = e.clientX - swipeX;
+    swipeX = null;
+    if(Math.abs(dx) > 42){
+      suppressTap = true;
+      galShow(galCur + (dx < 0 ? 1 : -1));
+      resetAuto();
+      setTimeout(function(){ suppressTap = false; }, 80);
+    }
+  });
+  galStage.addEventListener('pointercancel', function(){ swipeX = null; });
+  galShow(0);
 
   /* ---------- Countdown to 19 Dec 2026, 5:00 PM IST ---------- */
   var target = new Date('2026-12-19T17:00:00+05:30').getTime();
@@ -953,7 +1012,7 @@
   var lightbox = document.getElementById('lightbox');
   var lbImg = document.getElementById('lbImg');
   var lbCount = document.getElementById('lbCount');
-  var galImgs = document.querySelectorAll('#galTrack .gal-slide img');
+  var galImgs = document.querySelectorAll('#galStage .gal-slide img');
   var lbIndex = 0;
   function lbShow(i){
     lbIndex = Math.max(0, Math.min(galImgs.length - 1, i));
@@ -965,13 +1024,19 @@
     lbShow(i);
     lightbox.hidden = false;
     document.body.style.overflow = 'hidden';
+    syncAuto(); /* lightbox khula hai — peeche slideshow ruka rahe */
   }
   function lbCloseFn(){
     lightbox.hidden = true;
     document.body.style.overflow = '';
+    galShow(lbIndex); /* slideshow wahi photo se aage badhe jo lightbox me dekhi thi */
+    resetAuto();
   }
   galImgs.forEach(function(img, i){
-    img.addEventListener('click', function(){ lbOpen(i); });
+    img.addEventListener('click', function(){
+      if(suppressTap) return; /* ye tap nahi, swipe tha — lightbox mat kholo */
+      lbOpen(galCur);
+    });
   });
   document.getElementById('lbClose').addEventListener('click', lbCloseFn);
   document.getElementById('lbPrev').addEventListener('click', function(e){ e.stopPropagation(); lbShow(lbIndex - 1); });
